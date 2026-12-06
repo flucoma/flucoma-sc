@@ -160,6 +160,11 @@ FluidPlotter : FluidViewer {
 		});
 	}
 
+	loadDataSet {
+		arg dataset;
+		dataset.dump { |dict| this.dict = dict };
+	}
+
 	xmin_ {
 		arg val;
 		xmin = val;

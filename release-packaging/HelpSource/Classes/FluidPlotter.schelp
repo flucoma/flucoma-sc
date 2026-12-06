@@ -136,6 +136,12 @@ Set a new link::Classes/Dictionary:: of points. Overwrites all previous points a
 
 ARGUMENT:: d
 
+METHOD:: loadDataSet
+Load points from a link::Classes/FluidDataSet::, asynchronously, overwriting all
+previous points and Dictionaries.
+
+ARGUMENT:: d
+
 METHOD:: shape
 Change the shape of the points, the options are \circle or \square. The default is \circle.
 
