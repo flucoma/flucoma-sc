@@ -23,7 +23,8 @@ ARGUMENT:: dict
 A link::Classes/Dictionary:: from a FluidDataSet dump method (or a similarly formatted Dictionary) that contains the data to be plotted.
 
 ARGUMENT:: mouseMoveAction
-A function to execute on mouse down or mouse drag. This funtion is passed the strong::view:: (itself), strong::x position:: (scaled according to the xmin and xmax arguments of FluidPlotter), strong::y position:: (scaled according to the ymin and ymax arguments of FluidPlotter), strong::modifiers::, strong::button number::, and strong::click count::. The last two arguments are only useful on mouse down, not on mouse drag.
+A function to execute on mouse down or mouse drag. See
+link::Classes/FluidPlotter#-mouseMoveAction::
 
 ARGUMENT:: xmin
 Minimum of the X range to display. Default is 0.
@@ -83,6 +84,10 @@ Get the y lower bound of the current zoom.
 
 METHOD:: zoomymax
 Get the y upper bound of the current zoom.
+
+METHOD:: mouseMoveAction
+Set the function to be executed on mouse down or mouse drag.
+This function is passed the strong::view:: (itself), strong::x position:: (scaled according to the xmin and xmax arguments of FluidPlotter), strong::y position:: (scaled according to the ymin and ymax arguments of FluidPlotter), strong::modifiers::, strong::button number::, and strong::click count::. The last two arguments are only useful on mouse down, not on mouse drag.
 
 METHOD:: addPoint
 Manually add a single point to the FluidPlotter. Similar to the strong::addPoint:: method of link::Classes/FluidDataSet::, addPoint_ will not overwrite a point that already exists at the given identifier. Instead, a warning will be thrown.
