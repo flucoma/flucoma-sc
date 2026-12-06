@@ -73,6 +73,14 @@ Set ymin property and refresh the plotter.
 METHOD:: ymax
 Set ymax property and refresh the plotter.
 
+METHOD:: setDataRange
+ARGUMENT:: xmin
+ARGUMENT:: xmax
+ARGUMENT:: ymin
+ARGUMENT:: ymax
+Sets minimum and maximum displayed values for the X and Y axes.Resets zoom and
+refreshes the view.
+
 METHOD:: zoomxmin
 Get the x lower bound of the current zoom.
 

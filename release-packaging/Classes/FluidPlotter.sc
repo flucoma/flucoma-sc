@@ -193,6 +193,12 @@ FluidPlotter : FluidViewer {
 		this.refresh;
 	}
 
+	setDataRange {
+		arg xmin, xmax, ymin, ymax;
+		this.xmin_(xmin).xmax_(xmax)
+				.ymin_(ymin).ymax_(ymax)
+	}
+
 	highlight_ {
 		arg identifier;
 
