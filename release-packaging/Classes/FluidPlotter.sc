@@ -166,37 +166,38 @@ FluidPlotter : FluidViewer {
 	}
 
 	xmin_ {
-		arg val;
+		arg val, refresh=true;
 		xmin = val;
 		zoomxmin = xmin;
-		this.refresh;
+		if (refresh) { this.refresh };
 	}
 
 	xmax_ {
-		arg val;
+		arg val, refresh=true;
 		xmax = val;
 		zoomxmax = xmax;
-		this.refresh;
+		if (refresh) { this.refresh };
 	}
 
 	ymin_ {
-		arg val;
+		arg val, refresh=true;
 		ymin = val;
 		zoomymin = ymin;
-		this.refresh;
+		if (refresh) { this.refresh };
 	}
 
 	ymax_ {
-		arg val;
+		arg val, refresh=true;
 		ymax = val;
 		zoomymax = ymax;
-		this.refresh;
+		if (refresh) { this.refresh };
 	}
 
 	setDataRange {
 		arg xmin, xmax, ymin, ymax;
-		this.xmin_(xmin).xmax_(xmax)
-				.ymin_(ymin).ymax_(ymax)
+		this.xmin_(xmin, false).xmax_(xmax, false)
+				.ymin_(ymin, false).ymax_(ymax, false);
+		this.refresh;
 	}
 
 	highlight_ {
