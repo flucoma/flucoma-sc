@@ -12,7 +12,7 @@ FluidPlotter : FluidViewer {
 	<>mouseMoveAction,
 	<zoomxmin, <zoomxmax, <zoomymin, <zoomymax,
 	<userView, <pointSize = 6, pointSizeScale = 1, dict_internal, <dict,
-	shape = \circle, highlightIdentifiersArray, categoryColors;
+	shape = \circle, highlightIdentifiersArray, <categoryColors, categories_internal;
 
 	*new {
 		arg parent, bounds, dict, mouseMoveAction,
@@ -68,13 +68,31 @@ FluidPlotter : FluidViewer {
 
 					color = categoryColors[category_int];
 					fp_pt.color_(color);
-				}
-
+				};
 			});
+
+			// cache categories for categoryColors_, unless they are already the same object
+			if (categories_internal !== labelSetDict) {
+				categories_internal = labelSetDict.deepCopy;
+			};
+
 			this.refresh;
 		},{
 			"FluidPlotter::setCategories_ FluidPlotter cannot receive method \"categories_\". It has no data. First set a dictionary.".warn;
 		});
+	}
+
+	loadLabelSet {
+		arg labelSet;
+		labelSet.dump { |dict| this.categories = dict };
+	}
+
+	categoryColors_ {
+		arg newColors;
+		categoryColors = if (newColors.notNil) { newColors } { this.createCatColors }; 
+		if (categories_internal.notNil) {
+			this.categories = categories_internal
+		}
 	}
 
 	pointSize_ {

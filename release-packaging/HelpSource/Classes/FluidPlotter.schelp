@@ -148,7 +148,9 @@ METHOD:: loadDataSet
 Load points from a link::Classes/FluidDataSet::, asynchronously, overwriting all
 previous points and Dictionaries.
 
-ARGUMENT:: d
+ARGUMENT:: dataset
+a link::Classes/FluidDataSet::. Note: FluidPlotter can only load datasets with
+exactly 2 columns.
 
 METHOD:: shape
 Change the shape of the points, the options are \circle or \square. The default is \circle.
@@ -183,6 +185,18 @@ Set categories to display as colors.
 
 ARGUMENT:: labelSetDict
 This must be a link::Classes/Dictionary:: from a link::Classes/FluidLabelSet:: dump method, or a similarly formatted Dictionary.
+
+METHOD:: loadLabelSet
+Load categories from a link::Classes/FluidLabelSet::
+
+ARGUMENT:: labelSet
+a link::Classes/FluidLabelSet::.
+
+METHOD:: categoryColors
+Set a list of link::Classes/Color:: for categories. Automatically refreshes the view.
+
+ARGUMENT:: newColors
+An link::Classes/Array:: of link::Classes/Color::
 
 EXAMPLES::
 
