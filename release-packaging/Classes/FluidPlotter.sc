@@ -9,21 +9,22 @@ FluidPlotterPoint {
 
 FluidPlotter : FluidViewer {
 	var <parent, <xmin, <xmax, <ymin, <ymax, standalone,
+	<>mouseMoveAction,
 	<zoomxmin, <zoomxmax, <zoomymin, <zoomymax,
 	<userView, <pointSize = 6, pointSizeScale = 1, dict_internal, <dict,
-	shape = \circle, highlightIdentifiersArray, categoryColors;
+	shape = \circle, highlightIdentifiersArray, <categoryColors, categories_internal;
 
 	*new {
 		arg parent, bounds, dict, mouseMoveAction,
 		xmin = 0, xmax = 1, ymin = 0, ymax = 1, standalone = true;
 
 		if (parent.notNil) { standalone = false };
-		^super.newCopyArgs(parent, xmin, xmax, ymin, ymax, standalone)
-		.init(bounds, dict, mouseMoveAction);
+		^super.newCopyArgs(parent, xmin, xmax, ymin, ymax, standalone, mouseMoveAction)
+		.init(bounds, dict);
 	}
 
 	init {
-		arg bounds, dict, mouseMoveAction;
+		arg bounds, dict;
 
 		zoomxmin = xmin;
 		zoomxmax = xmax;
@@ -33,7 +34,7 @@ FluidPlotter : FluidViewer {
 		categoryColors = this.createCatColors;
 		dict_internal = Dictionary.new;
 		if (dict.notNil) { this.dict = dict };
-		this.createPlotWindow(bounds, mouseMoveAction);
+		this.createPlotWindow(bounds, this.mouseMoveAction);
 	}
 
 	categories_ {
@@ -67,13 +68,31 @@ FluidPlotter : FluidViewer {
 
 					color = categoryColors[category_int];
 					fp_pt.color_(color);
-				}
-
+				};
 			});
+
+			// cache categories for categoryColors_, unless they are already the same object
+			if (categories_internal !== labelSetDict) {
+				categories_internal = labelSetDict.deepCopy;
+			};
+
 			this.refresh;
 		},{
 			"FluidPlotter::setCategories_ FluidPlotter cannot receive method \"categories_\". It has no data. First set a dictionary.".warn;
 		});
+	}
+
+	loadLabelSet {
+		arg labelSet;
+		labelSet.dump { |dict| this.categories = dict };
+	}
+
+	categoryColors_ {
+		arg newColors;
+		categoryColors = if (newColors.notNil) { newColors } { this.createCatColors }; 
+		if (categories_internal.notNil) {
+			this.categories = categories_internal
+		}
 	}
 
 	pointSize_ {
@@ -159,31 +178,43 @@ FluidPlotter : FluidViewer {
 		});
 	}
 
+	loadDataSet {
+		arg dataset;
+		dataset.dump { |dict| this.dict = dict };
+	}
+
 	xmin_ {
-		arg val;
+		arg val, refresh=true;
 		xmin = val;
 		zoomxmin = xmin;
-		this.refresh;
+		if (refresh) { this.refresh };
 	}
 
 	xmax_ {
-		arg val;
+		arg val, refresh=true;
 		xmax = val;
 		zoomxmax = xmax;
-		this.refresh;
+		if (refresh) { this.refresh };
 	}
 
 	ymin_ {
-		arg val;
+		arg val, refresh=true;
 		ymin = val;
 		zoomymin = ymin;
-		this.refresh;
+		if (refresh) { this.refresh };
 	}
 
 	ymax_ {
-		arg val;
+		arg val, refresh=true;
 		ymax = val;
 		zoomymax = ymax;
+		if (refresh) { this.refresh };
+	}
+
+	setDataRange {
+		arg xmin, xmax, ymin, ymax;
+		this.xmin_(xmin, false).xmax_(xmax, false)
+				.ymin_(ymin, false).ymax_(ymax, false);
 		this.refresh;
 	}
 
@@ -206,6 +237,7 @@ FluidPlotter : FluidViewer {
 		var zoomDragStart = Point(0,0);
 
 		bounds = bounds ? Rect(0,0,800,800);
+
 		if (parent.isNil) {
 			if (standalone) {
 				parent = Window("FluidPlotter", bounds);
@@ -219,6 +251,8 @@ FluidPlotter : FluidViewer {
 		} {
 			userView = UserView(parent, bounds)
 		};
+
+		this.mouseMoveAction = mouseMoveAction;
 
 		{
 			var reportMouseActivity;
@@ -267,7 +301,7 @@ FluidPlotter : FluidViewer {
 				arg view, x, y, modifiers, buttonNumber, clickCount;
 				var realx = x.linlin(pointSize/2,userView.bounds.width-(pointSize/2),zoomxmin,zoomxmax);
 				var realy = y.linlin(pointSize/2,userView.bounds.height-(pointSize/2),zoomymax,zoomymin);
-				mouseMoveAction.(this,realx,realy,modifiers,buttonNumber, clickCount);
+				this.mouseMoveAction.value(this,realx,realy,modifiers,buttonNumber, clickCount);
 			};
 
 			userView.mouseDownAction = {
